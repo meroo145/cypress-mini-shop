@@ -1,0 +1,29 @@
+{
+  "name": "cypress_task",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "clean:reports": "rimraf cypress/reports",
+    "test:login": "npx cypress run --spec cypress/e2e/login.cy.js",
+    "test:products": "npx cypress run --spec cypress/e2e/products.cy.js",
+    "test:analytics": "npx cypress run --spec cypress/e2e/analytics.cy.js",
+    "test:parallel": "npm run clean:reports && concurrently \"npm run test:login\" \"npm run test:products\" \"npm run test:analytics\"",
+    "report:merge": "npx mochawesome-merge cypress/reports/*.json > cypress/reports/merged-report.json",
+    "report:generate": "npx marge cypress/reports/merged-report.json --reportDir cypress/reports --assetsDir cypress/reports/assets --reportPageTitle \"My Test Report\" --inline",
+    "posttest:parallel": "npm run report:merge && npm run report:generate"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "concurrently": "^10.0.3",
+    "cypress": "^15.18.1",
+    "mochawesome": "^7.1.4",
+    "mochawesome-merge": "^5.1.1",
+    "mochawesome-report-generator": "^6.3.2",
+    "rimraf": "^6.1.3"
+  }
+}

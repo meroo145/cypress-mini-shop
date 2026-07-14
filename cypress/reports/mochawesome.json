@@ -1,0 +1,124 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 2,
+    "passes": 2,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-07-14T18:54:41.635Z",
+    "end": "2026-07-14T18:54:44.872Z",
+    "duration": 3237,
+    "testsRegistered": 2,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "ffb6c95e-9c0b-446f-a2fb-cb3c4e46b4c8",
+      "title": "",
+      "fullFile": "cypress\\e2e\\login.cy.js",
+      "file": "cypress\\e2e\\login.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "4e62c080-f37e-4634-a559-5ad107629762",
+          "title": "Authentication Tests",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Should login successfully using Fixture data",
+              "fullTitle": "Authentication Tests Should login successfully using Fixture data",
+              "timedOut": null,
+              "duration": 2293,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.fixture('user').then(userData => {\n  cy.login(userData.username, userData.password);\n  cy.url().should('include', '/inventory.html');\n});",
+              "err": {},
+              "uuid": "74229e8c-9d70-4783-98bb-1e712d0f5dc4",
+              "parentUUID": "4e62c080-f37e-4634-a559-5ad107629762",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Should login using Environment Variables",
+              "fullTitle": "Authentication Tests Should login using Environment Variables",
+              "timedOut": null,
+              "duration": 848,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "const user = Cypress.env('testEmail');\nconst pass = Cypress.env('testPassword');\ncy.login(user, pass);\ncy.get('.title').should('have.text', 'Products');",
+              "err": {},
+              "uuid": "8434221b-2f79-4308-974a-1a5c8619330a",
+              "parentUUID": "4e62c080-f37e-4634-a559-5ad107629762",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "74229e8c-9d70-4783-98bb-1e712d0f5dc4",
+            "8434221b-2f79-4308-974a-1a5c8619330a"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 3141,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.4"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress/reports",
+        "overwrite": false,
+        "html": false,
+        "json": true
+      },
+      "version": "6.3.2"
+    }
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 2,
+    "passes": 1,
+    "pending": 0,
+    "failures": 1,
+    "start": "2026-07-14T18:54:41.636Z",
+    "end": "2026-07-14T18:54:50.015Z",
+    "duration": 8379,
+    "testsRegistered": 2,
+    "passPercent": 50,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "597fa2b7-1090-445c-8997-1b5e26434593",
+      "title": "",
+      "fullFile": "cypress\\e2e\\products.cy.js",
+      "file": "cypress\\e2e\\products.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "78218847-1d08-4843-bc40-7b3bbb44d393",
+          "title": "Dashboard & Product Management",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Should intercept product assets and load dashboard",
+              "fullTitle": "Dashboard & Product Management Should intercept product assets and load dashboard",
+              "timedOut": null,
+              "duration": 7997,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "// نراقب طلب الصور الخاص بالمنتجات (Step 4)\ncy.intercept('GET', '**/static/media/**').as('getAssets');\ncy.get('.inventory_item').should('have.length.at.least', 1);\n// الانتظار للتأكد من تحميل الـ Assets بنجاح\ncy.wait('@getAssets');",
+              "err": {
+                "message": "CypressError: Timed out retrying after 5000ms: `cy.wait()` timed out waiting `5000ms` for the 1st request to the route: `getAssets`. No request ever occurred.\n\nhttps://on.cypress.io/wait",
+                "estack": "CypressError: Timed out retrying after 5000ms: `cy.wait()` timed out waiting `5000ms` for the 1st request to the route: `getAssets`. No request ever occurred.\n\nhttps://on.cypress.io/wait\n    at cypressErr (https://www.saucedemo.com/__cypress/runner/cypress_runner.js:75857:18)\n    at Object.errByPath (https://www.saucedemo.com/__cypress/runner/cypress_runner.js:75915:10)\n    at checkForXhr (https://www.saucedemo.com/__cypress/runner/cypress_runner.js:139958:84)\n    at <unknown> (https://www.saucedemo.com/__cypress/runner/cypress_runner.js:139983:28)\n    at tryCatcher (https://www.saucedemo.com/__cypress/runner/cypress_runner.js:1777:23)\n    at Promise.attempt.Promise.try (https://www.saucedemo.com/__cypress/runner/cypress_runner.js:4285:29)\n    at whenStable (https://www.saucedemo.com/__cypress/runner/cypress_runner.js:154603:70)\n    at <unknown> (https://www.saucedemo.com/__cypress/runner/cypress_runner.js:154503:14)\n    at tryCatcher (https://www.saucedemo.com/__cypress/runner/cypress_runner.js:1777:23)\n    at Promise._settlePromiseFromHandler (https://www.saucedemo.com/__cypress/runner/cypress_runner.js:1489:31)\n    at Promise._settlePromise (https://www.saucedemo.com/__cypress/runner/cypress_runner.js:1546:18)\n    at Promise._settlePromise0 (https://www.saucedemo.com/__cypress/runner/cypress_runner.js:1591:10)\n    at Promise._settlePromises (https://www.saucedemo.com/__cypress/runner/cypress_runner.js:1671:18)\n    at Promise._fulfill (https://www.saucedemo.com/__cypress/runner/cypress_runner.js:1615:18)\n    at <unknown> (https://www.saucedemo.com/__cypress/runner/cypress_runner.js:5420:46)",
+                "diff": null
+              },
+              "uuid": "9cc961fd-8146-4ca4-a957-fb8edc3c440d",
+              "parentUUID": "78218847-1d08-4843-bc40-7b3bbb44d393",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Should add product to cart using custom command",
+              "fullTitle": "Dashboard & Product Management Should add product to cart using custom command",
+              "timedOut": null,
+              "duration": 338,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.addFirstProductToCart(); // استخدام الكاستم كوماند التاني\ncy.get('.shopping_cart_badge').should('have.text', '1'); // التأكد من الإضافة للسلة",
+              "err": {},
+              "uuid": "2af43966-fa23-480b-8164-cef333e3b288",
+              "parentUUID": "78218847-1d08-4843-bc40-7b3bbb44d393",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "2af43966-fa23-480b-8164-cef333e3b288"
+          ],
+          "failures": [
+            "9cc961fd-8146-4ca4-a957-fb8edc3c440d"
+          ],
+          "pending": [],
+          "skipped": [],
+          "duration": 8335,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.4"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress/reports",
+        "overwrite": false,
+        "html": false,
+        "json": true
+      },
+      "version": "6.3.2"
+    }
+  }
+}
